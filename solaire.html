@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Énergie Solaire — NexoTech Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0d1b2e;--navy-mid:#162338;--orange:#f47c20;--orange-light:#ffaa4d;--white:#ffffff;--gray-light:#f4f6f9;--gray-mid:#c8d0db;--text-body:#2e3a4a;--sun:#f5c518;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Barlow',sans-serif;color:var(--text-body);background:var(--white);overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;background:rgba(13,27,46,.97);backdrop-filter:blur(8px);border-bottom:2px solid var(--orange);}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;color:var(--white);text-decoration:none;}
+    .nav-logo span{color:var(--orange);}
+    .nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center;}
+    .nav-links a{color:var(--gray-mid);text-decoration:none;font-weight:600;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .25s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--orange);}
+    .nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:8px 18px;border-radius:3px;font-weight:700!important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;}
+
+    /* SOLAR HERO */
+    .solar-hero{min-height:100vh;background:linear-gradient(135deg,#0d1b2e 0%,#1a2e0a 50%,#0d2010 100%);display:flex;align-items:center;padding:120px 5% 80px;position:relative;overflow:hidden;}
+    .solar-hero-orb{position:absolute;right:-100px;top:50%;transform:translateY(-50%);width:600px;height:600px;background:radial-gradient(circle,rgba(245,197,24,.12) 0%,rgba(244,124,32,.06) 40%,transparent 70%);border-radius:50%;animation:pulse 4s ease-in-out infinite alternate;}
+    @keyframes pulse{from{transform:translateY(-50%) scale(1);}to{transform:translateY(-50%) scale(1.08);}}
+    .solar-hero-content{position:relative;z-index:2;max-width:680px;}
+    .solar-eyebrow{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:4px;text-transform:uppercase;color:var(--sun);margin-bottom:1rem;}
+    .solar-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(4rem,9vw,7.5rem);line-height:.9;color:var(--white);margin-bottom:1.2rem;}
+    .solar-title span{color:var(--sun);}
+    .solar-tagline{font-style:italic;font-weight:300;font-size:1.2rem;color:var(--gray-mid);border-left:3px solid var(--sun);padding-left:1rem;margin-bottom:2.5rem;line-height:1.6;}
+    .btn-sun{background:var(--sun);color:var(--navy);padding:14px 32px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .25s;display:inline-block;}
+    .btn-sun:hover{background:var(--orange-light);transform:translateY(-2px);}
+    .btn-outline-sun{border:2px solid rgba(245,197,24,.4);color:var(--white);padding:12px 30px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .25s;display:inline-block;margin-left:1rem;}
+    .btn-outline-sun:hover{border-color:var(--sun);color:var(--sun);}
+    .solar-stats{display:flex;gap:3rem;margin-top:3.5rem;border-top:1px solid rgba(255,255,255,.1);padding-top:2.5rem;flex-wrap:wrap;}
+    .s-stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;color:var(--sun);line-height:1;}
+    .s-stat-label{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;color:var(--gray-mid);margin-top:4px;}
+
+    section{padding:90px 5%;}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,4rem);color:var(--navy);line-height:1;margin-bottom:1.2rem;}
+    .divider{width:60px;height:3px;background:var(--orange);margin:1.2rem 0 2.5rem;}
+    .section-sub{font-size:1.05rem;font-weight:300;color:#5a6878;max-width:560px;line-height:1.7;}
+    .btn-primary{background:var(--orange);color:var(--white);padding:14px 36px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:background .25s;display:inline-block;}
+    .btn-primary:hover{background:var(--orange-light);}
+
+    /* TYPES SYSTEMES */
+    #types{background:var(--gray-light);}
+    .types-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem;}
+    .type-card{background:var(--white);border-radius:8px;padding:2.5rem 2rem;border-bottom:4px solid transparent;transition:all .3s;text-align:center;}
+    .type-card:hover{border-color:var(--sun);transform:translateY(-5px);box-shadow:0 15px 40px rgba(13,27,46,.1);}
+    .type-icon{font-size:3.5rem;margin-bottom:1rem;}
+    .type-title{font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--navy);margin-bottom:.5rem;}
+    .type-sub{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;}
+    .type-desc{font-size:.92rem;font-weight:300;color:#5a6878;line-height:1.65;}
+    .type-price{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--sun);margin-top:1.2rem;}
+    .type-price-label{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:#7a8a9a;}
+
+    /* PROCESS */
+    #process{background:var(--navy);}
+    #process .section-title{color:var(--white);}
+    #process .section-sub{color:var(--gray-mid);}
+    .process-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:2rem;margin-top:3rem;position:relative;}
+    .process-steps::before{content:'';position:absolute;top:36px;left:12%;right:12%;height:2px;background:linear-gradient(90deg,var(--orange),var(--sun));opacity:.3;}
+    .step{text-align:center;position:relative;}
+    .step-num{width:72px;height:72px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:1.8rem;color:var(--white);margin:0 auto 1.2rem;}
+    .step-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--white);margin-bottom:.5rem;}
+    .step-desc{font-size:.88rem;font-weight:300;color:var(--gray-mid);line-height:1.6;}
+
+    /* AVANTAGES */
+    #avantages{}
+    .avantages-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3rem;}
+    .avantage-list{display:flex;flex-direction:column;gap:1.5rem;}
+    .avantage-item{display:flex;gap:1.2rem;align-items:flex-start;padding:1.5rem;background:var(--gray-light);border-radius:8px;border-left:4px solid var(--sun);transition:transform .2s;}
+    .avantage-item:hover{transform:translateX(6px);}
+    .avantage-icon{font-size:2rem;flex-shrink:0;}
+    .avantage-title{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:1.05rem;letter-spacing:1px;text-transform:uppercase;color:var(--navy);margin-bottom:.3rem;}
+    .avantage-desc{font-size:.9rem;font-weight:300;color:#5a6878;line-height:1.55;}
+    .solar-visual-box{background:var(--navy);border-radius:12px;padding:3rem;text-align:center;}
+    .solar-visual-emoji{font-size:8rem;margin-bottom:1.5rem;display:block;animation:spin 20s linear infinite;}
+    @keyframes spin{from{transform:rotate(0deg);}to{transform:rotate(360deg);}}
+    .solar-visual-text{font-family:'Bebas Neue',sans-serif;font-size:2.5rem;color:var(--white);letter-spacing:3px;}
+    .solar-visual-sub{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--sun);margin-top:.5rem;}
+
+    /* CTA */
+    .cta-solar{background:linear-gradient(135deg,#1a2e0a,#0d1b2e);padding:80px 5%;text-align:center;}
+    .cta-solar h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);color:var(--white);margin-bottom:.5rem;}
+    .cta-solar h2 span{color:var(--sun);}
+    .cta-solar p{font-size:1.1rem;font-weight:300;color:var(--gray-mid);margin-bottom:2rem;}
+
+    footer{background:#060f1b;padding:3rem 5% 2rem;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+    .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);letter-spacing:2px;margin-bottom:.5rem;}
+    .footer-brand span{color:var(--orange);}
+    .footer-tagline{font-style:italic;font-size:.9rem;color:#4a5a6a;font-weight:300;}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+    .footer-links a{color:#4a5a6a;text-decoration:none;font-size:.88rem;transition:color .2s;}
+    .footer-links a:hover{color:var(--orange);}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);}
+    .footer-copy{font-size:.78rem;color:#3a4a5a;}
+
+    @media(max-width:860px){.types-grid{grid-template-columns:1fr;}.process-steps{grid-template-columns:1fr 1fr;}.avantages-grid{grid-template-columns:1fr;}.process-steps::before{display:none;}.footer-top{grid-template-columns:1fr;}.nav-links{display:none;}.hamburger{display:flex;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">NEXO<span>TECH</span></a>
+    <ul class="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="realisations.html">Réalisations</a></li>
+      <li><a href="solaire.html" class="active">Solaire</a></li>
+      <li><a href="equipe.html">L'Équipe</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="devis.html" class="nav-cta">Devis gratuit</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="solar-hero">
+    <div class="solar-hero-orb"></div>
+    <div class="solar-hero-content">
+      <p class="solar-eyebrow">☀️ Énergie Renouvelable — Madagascar</p>
+      <h1 class="solar-title">ÉNERGIE<br><span>SOLAIRE</span></h1>
+      <p class="solar-tagline">Madagascar reçoit plus de 2 800 heures de soleil par an.<br>Transformez cette ressource en autonomie énergétique.</p>
+      <div>
+        <a href="devis.html" class="btn-sun">Simuler mon installation</a>
+        <a href="#types" class="btn-outline-sun">Voir les solutions</a>
+      </div>
+      <div class="solar-stats">
+        <div><div class="s-stat-num">25 ans</div><div class="s-stat-label">Garantie panneaux</div></div>
+        <div><div class="s-stat-num">2 800h</div><div class="s-stat-label">Ensoleillement/an</div></div>
+        <div><div class="s-stat-num">5 ans</div><div class="s-stat-label">ROI moyen</div></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="types">
+    <div class="section-label">Nos solutions</div>
+    <h2 class="section-title">TROIS SYSTÈMES ADAPTÉS</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Nous proposons trois types d'installations selon vos besoins et votre situation.</p>
+    <div class="types-grid">
+      <div class="type-card">
+        <div class="type-icon">🏠</div>
+        <div class="type-title">Off-Grid</div>
+        <div class="type-sub">Autonome / Isolé</div>
+        <p class="type-desc">Idéal pour les zones sans accès au réseau JIRAMA. Système complet avec batteries pour une autonomie totale, jour et nuit.</p>
+        <div class="type-price">3 kWc +</div>
+        <div class="type-price-label">À partir de</div>
+      </div>
+      <div class="type-card">
+        <div class="type-icon">⚡</div>
+        <div class="type-title">On-Grid</div>
+        <div class="type-sub">Connecté réseau</div>
+        <p class="type-desc">Raccordé au réseau JIRAMA. Réduisez votre facture électrique et revendez l'éxcédent. Aucune batterie nécessaire.</p>
+        <div class="type-price">5 kWc +</div>
+        <div class="type-price-label">À partir de</div>
+      </div>
+      <div class="type-card">
+        <div class="type-icon">🔋</div>
+        <div class="type-title">Hybride</div>
+        <div class="type-sub">Mixte + Batterie</div>
+        <p class="type-desc">Le meilleur des deux mondes : connecté au réseau avec batteries de secours. Continuité électrique garantie même en coupure.</p>
+        <div class="type-price">8 kWc +</div>
+        <div class="type-price-label">À partir de</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="section-label">Comment ça marche</div>
+    <h2 class="section-title">EN 4 ÉTAPES SIMPLES</h2>
+    <div class="divider" style="margin:1.2rem auto 2.5rem;"></div>
+    <div class="process-steps">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Audit & Simulation</div><p class="step-desc">Analyse de votre consommation et simulation de production solaire pour votre localisation.</p></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">Devis & Validation</div><p class="step-desc">Proposition chiffrée avec ROI estimé. Validation du plan technique et du matériel choisi.</p></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Installation</div><p class="step-desc">Pose des panneaux, câblage, onduleur et batteries par notre équipe certifiée.</p></div>
+      <div class="step"><div class="step-num">4</div><div class="step-title">Mise en service</div><p class="step-desc">Tests, paramétrage, formation et suivi de performance via notre application de monitoring.</p></div>
+    </div>
+  </section>
+
+  <section id="avantages">
+    <div class="section-label">Pourquoi le solaire</div>
+    <h2 class="section-title">LES AVANTAGES</h2>
+    <div class="divider"></div>
+    <div class="avantages-grid">
+      <div class="avantage-list">
+        <div class="avantage-item"><div class="avantage-icon">💰</div><div><div class="avantage-title">Économies immédiates</div><p class="avantage-desc">Réduction de 60 à 100% de votre facture JIRAMA dès le premier mois d'installation.</p></div></div>
+        <div class="avantage-item"><div class="avantage-icon">🌿</div><div><div class="avantage-title">Énergie propre</div><p class="avantage-desc">Zéro émission de CO₂, zéro pollution sonore. Contribuez à un Madagascar plus vert.</p></div></div>
+        <div class="avantage-item"><div class="avantage-icon">🛡️</div><div><div class="avantage-title">Garantie 25 ans</div><p class="avantage-desc">Panneaux monocristallins garantis 25 ans. Onduleurs garantis 10 ans. Tranquillité totale.</p></div></div>
+        <div class="avantage-item"><div class="avantage-icon">📈</div><div><div class="avantage-title">Valorisation immobilière</div><p class="avantage-desc">Une installation solaire augmente la valeur de votre propriété de 10 à 20%.</p></div></div>
+      </div>
+      <div class="solar-visual-box">
+        <span class="solar-visual-emoji">☀️</span>
+        <div class="solar-visual-text">2 800h</div>
+        <div class="solar-visual-sub">D'ensoleillement par an à Madagascar</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="cta-solar">
+    <h2>PRÊT POUR L'<span>INDÉPENDANCE</span> ÉNERGÉTIQUE ?</h2>
+    <p>Simulation gratuite et devis sans engagement en 24h.</p>
+    <a href="devis.html" class="btn-sun">Simuler mon installation</a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand">NEXO<span>TECH</span></div><div class="footer-tagline">De la conception à la réalisation,<br>une expertise sans compromis.</div></div>
+      <div><div class="footer-col-title">Navigation</div><ul class="footer-links"><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="solaire.html">Solaire</a></li></ul></div>
+      <div><div class="footer-col-title">L'Entreprise</div><ul class="footer-links"><li><a href="equipe.html">Notre Équipe</a></li><li><a href="faq.html">FAQ</a></li><li><a href="devis.html">Devis gratuit</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="tel:+261349356567">+261 34 93 565 67</a></li><li><a href="mailto:triadecoop257@gmail.com">triadecoop257@gmail.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2024 NexoTech Engineering.</div><div class="footer-copy">Antananarivo, Madagascar</div></div>
+  </footer>
+</body>
+</html>

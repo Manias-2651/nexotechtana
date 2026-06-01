@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FAQ — NexoTech Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0d1b2e;--navy-mid:#162338;--orange:#f47c20;--orange-light:#ffaa4d;--white:#ffffff;--gray-light:#f4f6f9;--gray-mid:#c8d0db;--text-body:#2e3a4a;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Barlow',sans-serif;color:var(--text-body);background:var(--white);overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;background:rgba(13,27,46,.97);backdrop-filter:blur(8px);border-bottom:2px solid var(--orange);}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;color:var(--white);text-decoration:none;}
+    .nav-logo span{color:var(--orange);}
+    .nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center;}
+    .nav-links a{color:var(--gray-mid);text-decoration:none;font-weight:600;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .25s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--orange);}
+    .nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:8px 18px;border-radius:3px;font-weight:700!important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;}
+
+    .page-hero{padding:140px 5% 80px;background:var(--navy);position:relative;overflow:hidden;}
+    .page-hero-bg{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(244,124,32,.04) 0,rgba(244,124,32,.04) 1px,transparent 1px,transparent 60px);}
+    .breadcrumb{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;position:relative;z-index:2;}
+    .breadcrumb a{color:rgba(244,124,32,.6);text-decoration:none;}
+    .page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);color:var(--white);line-height:.95;position:relative;z-index:2;}
+    .page-title span{color:var(--orange);}
+    .page-sub{font-style:italic;font-weight:300;font-size:1.15rem;color:var(--gray-mid);margin-top:1rem;position:relative;z-index:2;max-width:580px;}
+
+    .faq-section{padding:80px 5%;max-width:880px;margin:0 auto;}
+    .faq-cat-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--navy);letter-spacing:2px;margin-bottom:1.5rem;padding-bottom:1rem;border-bottom:2px solid var(--orange);display:flex;align-items:center;gap:.8rem;}
+    .faq-list{display:flex;flex-direction:column;gap:.8rem;margin-bottom:3.5rem;}
+    .faq-item{border:1px solid rgba(13,27,46,.1);border-radius:8px;overflow:hidden;transition:border-color .3s;}
+    .faq-item.open{border-color:var(--orange);}
+    .faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.4rem 1.8rem;cursor:pointer;font-weight:600;font-size:1rem;color:var(--navy);gap:1rem;}
+    .faq-icon{width:28px;height:28px;border-radius:50%;background:var(--orange);display:flex;align-items:center;justify-content:center;color:var(--white);font-size:.9rem;flex-shrink:0;transition:transform .3s;}
+    .faq-item.open .faq-icon{transform:rotate(45deg);}
+    .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;}
+    .faq-item.open .faq-a{max-height:300px;}
+    .faq-a-inner{padding:0 1.8rem 1.4rem;font-size:.95rem;font-weight:300;color:#5a6878;line-height:1.7;}
+
+    /* CONTACT MINI */
+    .contact-mini{background:var(--gray-light);padding:70px 5%;text-align:center;}
+    .contact-mini h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:var(--navy);margin-bottom:.8rem;}
+    .contact-mini p{font-size:1.05rem;font-weight:300;color:#5a6878;margin-bottom:2rem;}
+    .contact-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    .btn-primary{background:var(--orange);color:var(--white);padding:14px 32px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:background .25s;display:inline-block;}
+    .btn-primary:hover{background:var(--orange-light);}
+    .btn-outline{border:2px solid var(--navy);color:var(--navy);padding:12px 30px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .25s;display:inline-block;}
+    .btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+
+    footer{background:#060f1b;padding:3rem 5% 2rem;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+    .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);letter-spacing:2px;margin-bottom:.5rem;}
+    .footer-brand span{color:var(--orange);}
+    .footer-tagline{font-style:italic;font-size:.9rem;color:#4a5a6a;font-weight:300;}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+    .footer-links a{color:#4a5a6a;text-decoration:none;font-size:.88rem;transition:color .2s;}
+    .footer-links a:hover{color:var(--orange);}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);}
+    .footer-copy{font-size:.78rem;color:#3a4a5a;}
+
+    @media(max-width:860px){.footer-top{grid-template-columns:1fr;}.nav-links{display:none;}.hamburger{display:flex;}.contact-btns{flex-direction:column;align-items:center;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">NEXO<span>TECH</span></a>
+    <ul class="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="realisations.html">Réalisations</a></li>
+      <li><a href="solaire.html">Solaire</a></li>
+      <li><a href="equipe.html">L'Équipe</a></li>
+      <li><a href="faq.html" class="active">FAQ</a></li>
+      <li><a href="devis.html" class="nav-cta">Devis gratuit</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / FAQ</div>
+    <h1 class="page-title">QUESTIONS <span>FRÉQUENTES</span></h1>
+    <p class="page-sub">Retrouvez les réponses aux questions que nos clients posent le plus souvent.</p>
+  </div>
+
+  <div class="faq-section">
+
+    <div class="faq-cat-title">🏗️ Général & Devis</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Est-ce que le devis est vraiment gratuit ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Oui, absolument. Chez NexoTech Engineering, tous nos devis et études préliminaires sont entièrement gratuits et sans engagement. Nous vous répondons sous 24h ouvrées après réception de votre demande.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Dans quelles zones géographiques intervenez-vous ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Nous intervenons principalement à Antananarivo et ses environs (Ivato, Ambohijanaka, Andravoahangy, Ankadimbahoaka…). Nous pouvons également nous déplacer dans d'autres régions de Madagascar pour des projets d'envergure — contactez-nous pour en discuter.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Combien de temps faut-il pour recevoir un devis ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Pour un devis standard, nous répondons sous 24 à 48 heures. Pour des projets complexes nécessitant une visite de terrain, un délai de 3 à 5 jours peut être nécessaire pour vous remettre un devis complet et précis.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Quelles sont vos modalités de paiement ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Nous acceptons les paiements par virement bancaire, MVola, Orange Money et espèces. Nos chantiers sont généralement structurés en 3 tranches : 30% à la commande, 40% à mi-chantier, et 30% à la livraison.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-cat-title">🏠 Construction</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Fournissez-vous les matériaux ou dois-je les acheter ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Nous pouvons soit fournir tous les matériaux (solution clé en main), soit travailler uniquement sur la main d'œuvre si vous préférez gérer vos achats. Dans les deux cas, nous vous guidons sur les matériaux recommandés et leurs fournisseurs.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Combien de temps prend la construction d'une villa R+1 ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">En moyenne, une villa R+1 (gros œuvre + second œuvre standard) prend entre 6 et 10 mois. Ce délai varie selon la superficie, les finitions choisies et la disponibilité des matériaux. Un planning détaillé est établi avant le démarrage.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Gérez-vous l'obtention du permis de construire ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Oui. Notre service Études & Plans inclut la constitution du dossier de permis de construire. Nous vous accompagnons dans les démarches auprès des autorités compétentes d'Antananarivo.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-cat-title">☀️ Énergie Solaire</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Quel est le retour sur investissement d'une installation solaire ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">À Madagascar, avec un ensoleillement de plus de 2 800h/an, le ROI moyen se situe entre 4 et 6 ans selon votre consommation et le système choisi. Après cette période, votre électricité est quasi-gratuite pendant 20 ans supplémentaires.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Les panneaux fonctionnent-ils pendant la saison des pluies ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Oui. Les panneaux photovoltaïques fonctionnent même par temps nuageux, bien qu'avec une production réduite (environ 20-40% de la production normale). Pour les systèmes avec batteries, l'énergie stockée par temps ensoleillé compense les jours pluvieux.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Quelle maintenance est nécessaire pour les panneaux solaires ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">La maintenance est très légère : un nettoyage des panneaux tous les 3 à 6 mois et une inspection annuelle de l'installation électrique. Nous proposons des contrats de maintenance préventive annuelle pour garantir les performances.</div></div>
+      </div>
+    </div>
+
+    <div class="faq-cat-title">⚡ Électricité & Plomberie</div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Intervenez-vous sur des installations existantes (rénovation) ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Absolument. Nous réalisons aussi bien des installations neuves que des rénovations ou mises aux normes d'installations existantes. Un diagnostic préalable est effectué pour évaluer l'état de l'installation et proposer les travaux nécessaires.</div></div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Proposez-vous une garantie sur vos travaux ? <div class="faq-icon">+</div></div>
+        <div class="faq-a"><div class="faq-a-inner">Oui. Tous nos travaux sont garantis : 2 ans de garantie de parfait achèvement sur le gros œuvre, 1 an sur les installations électriques et plomberie. Des garanties décennales peuvent être contractualisées pour les projets importants.</div></div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="contact-mini">
+    <h2>Vous n'avez pas trouvé votre réponse ?</h2>
+    <p>Notre équipe est disponible pour répondre à toutes vos questions spécifiques.</p>
+    <div class="contact-btns">
+      <a href="index.html#contact" class="btn-primary">Nous écrire</a>
+      <a href="tel:+261349356567" class="btn-outline">📞 +261 34 93 565 67</a>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand">NEXO<span>TECH</span></div><div class="footer-tagline">De la conception à la réalisation,<br>une expertise sans compromis.</div></div>
+      <div><div class="footer-col-title">Navigation</div><ul class="footer-links"><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="solaire.html">Solaire</a></li></ul></div>
+      <div><div class="footer-col-title">L'Entreprise</div><ul class="footer-links"><li><a href="equipe.html">Notre Équipe</a></li><li><a href="faq.html">FAQ</a></li><li><a href="devis.html">Devis gratuit</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="tel:+261349356567">+261 34 93 565 67</a></li><li><a href="mailto:triadecoop257@gmail.com">triadecoop257@gmail.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2024 NexoTech Engineering.</div><div class="footer-copy">Antananarivo, Madagascar</div></div>
+  </footer>
+
+  <script>
+    function toggleFaq(el) {
+      const item = el.parentElement;
+      const isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+      if (!isOpen) item.classList.add('open');
+    }
+  </script>
+</body>
+</html>

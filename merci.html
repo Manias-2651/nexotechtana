@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Message envoyé — NexoTech Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0d1b2e;--orange:#f47c20;--orange-light:#ffaa4d;--white:#fff;--gray-light:#f4f6f9;--gray-mid:#c8d0db;--text-body:#2e3a4a;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    body{font-family:'Barlow',sans-serif;color:var(--text-body);background:var(--navy);min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;overflow:hidden;position:relative;}
+    .bg-pattern{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(244,124,32,.04) 0,rgba(244,124,32,.04) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(-45deg,rgba(58,143,199,.04) 0,rgba(58,143,199,.04) 1px,transparent 1px,transparent 60px);}
+    .arc{position:absolute;right:-200px;bottom:-200px;width:600px;height:600px;border:120px solid rgba(244,124,32,.06);border-radius:50%;}
+    .arc2{position:absolute;left:-150px;top:-150px;width:400px;height:400px;border:80px solid rgba(58,143,199,.05);border-radius:50%;}
+    .card{position:relative;z-index:2;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:4rem 3.5rem;max-width:580px;width:90%;text-align:center;backdrop-filter:blur(12px);animation:fadeUp .7s ease both;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
+    .check-circle{width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--orange),var(--orange-light));display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;font-size:2.5rem;box-shadow:0 0 40px rgba(244,124,32,.4);animation:pop .5s .3s ease both;transform:scale(0);}
+    @keyframes pop{from{transform:scale(0);}to{transform:scale(1);}}
+    .logo{font-family:'Bebas Neue',sans-serif;font-size:1.2rem;letter-spacing:3px;color:rgba(255,255,255,.3);margin-bottom:1.5rem;}
+    .logo span{color:var(--orange);}
+    h1{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,6vw,4rem);color:var(--white);line-height:1;margin-bottom:.8rem;}
+    h1 span{color:var(--orange);}
+    .subtitle{font-style:italic;font-weight:300;font-size:1.1rem;color:var(--gray-mid);margin-bottom:2rem;line-height:1.6;}
+    .info-blocks{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:2.5rem;}
+    .info-block{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1.2rem;text-align:left;}
+    .info-block-icon{font-size:1.4rem;margin-bottom:.5rem;}
+    .info-block-title{font-family:'Barlow Condensed',sans-serif;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:.3rem;}
+    .info-block-val{font-size:.9rem;font-weight:600;color:var(--white);}
+    .divider{width:50px;height:2px;background:var(--orange);margin:0 auto 2rem;}
+    .actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+    .btn-primary{background:var(--orange);color:var(--white);padding:13px 28px;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:background .25s,transform .2s;display:inline-block;}
+    .btn-primary:hover{background:var(--orange-light);transform:translateY(-2px);}
+    .btn-outline{border:2px solid rgba(255,255,255,.2);color:rgba(255,255,255,.7);padding:11px 26px;font-family:'Barlow Condensed',sans-serif;font-size:.95rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .25s;display:inline-block;}
+    .btn-outline:hover{border-color:var(--orange);color:var(--orange);}
+    .footer-note{position:absolute;bottom:2rem;font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.15);}
+    @media(max-width:480px){.info-blocks{grid-template-columns:1fr;}.card{padding:2.5rem 1.8rem;}}
+  </style>
+</head>
+<body>
+  <div class="bg-pattern"></div>
+  <div class="arc"></div>
+  <div class="arc2"></div>
+
+  <div class="card">
+    <div class="logo">NEXO<span>TECH</span> ENGINEERING</div>
+    <div class="check-circle">✓</div>
+    <h1>MERCI POUR<br>VOTRE <span>MESSAGE</span></h1>
+    <p class="subtitle">Votre demande a bien été reçue.<br>Notre équipe vous contactera dans les plus brefs délais.</p>
+    <div class="divider"></div>
+    <div class="info-blocks">
+      <div class="info-block">
+        <div class="info-block-icon">⏱️</div>
+        <div class="info-block-title">Délai de réponse</div>
+        <div class="info-block-val">Sous 24 heures</div>
+      </div>
+      <div class="info-block">
+        <div class="info-block-icon">📞</div>
+        <div class="info-block-title">Urgence ?</div>
+        <div class="info-block-val"><a href="tel:+261349356567" style="color:var(--orange);text-decoration:none;">+261 34 93 565 67</a></div>
+      </div>
+    </div>
+    <div class="actions">
+      <a href="index.html" class="btn-primary">Retour à l'accueil</a>
+      <a href="services.html" class="btn-outline">Voir nos services</a>
+    </div>
+  </div>
+
+  <div class="footer-note">© 2024 NexoTech Engineering — Antananarivo, Madagascar</div>
+</body>
+</html>

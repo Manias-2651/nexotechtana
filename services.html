@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — NexoTech Engineering</title>
+  <meta name="description" content="Tous les services NexoTech Engineering : études, construction, électricité, solaire, plomberie à Madagascar." />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --navy:#0d1b2e; --navy-mid:#162338; --orange:#f47c20; --orange-light:#ffaa4d; --white:#ffffff; --gray-light:#f4f6f9; --gray-mid:#c8d0db; --text-body:#2e3a4a; }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Barlow',sans-serif;color:var(--text-body);background:var(--white);overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;background:rgba(13,27,46,.97);backdrop-filter:blur(8px);border-bottom:2px solid var(--orange);}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;color:var(--white);text-decoration:none;}
+    .nav-logo span{color:var(--orange);}
+    .nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center;}
+    .nav-links a{color:var(--gray-mid);text-decoration:none;font-weight:600;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .25s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--orange);}
+    .nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:8px 18px;border-radius:3px;font-weight:700!important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;}
+
+    /* PAGE HERO */
+    .page-hero{padding:140px 5% 80px;background:var(--navy);position:relative;overflow:hidden;}
+    .page-hero-bg{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(244,124,32,.04) 0,rgba(244,124,32,.04) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(-45deg,rgba(58,143,199,.04) 0,rgba(58,143,199,.04) 1px,transparent 1px,transparent 60px);}
+    .breadcrumb{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;position:relative;z-index:2;}
+    .breadcrumb a{color:rgba(244,124,32,.6);text-decoration:none;}
+    .breadcrumb a:hover{color:var(--orange);}
+    .page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);color:var(--white);line-height:.95;position:relative;z-index:2;}
+    .page-title span{color:var(--orange);}
+    .page-sub{font-style:italic;font-weight:300;font-size:1.15rem;color:var(--gray-mid);margin-top:1rem;position:relative;z-index:2;max-width:580px;}
+
+    section{padding:80px 5%;}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,4rem);color:var(--navy);line-height:1;margin-bottom:1.2rem;}
+    .divider{width:60px;height:3px;background:var(--orange);margin:1.2rem 0 2.5rem;}
+    .btn-primary{background:var(--orange);color:var(--white);padding:13px 28px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:background .25s,transform .2s;display:inline-block;}
+    .btn-primary:hover{background:var(--orange-light);transform:translateY(-2px);}
+
+    /* SERVICE SECTIONS */
+    .service-section{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center;padding:80px 5%;border-bottom:1px solid rgba(13,27,46,.07);}
+    .service-section:nth-child(even){background:var(--gray-light);}
+    .service-section.reverse{direction:rtl;}
+    .service-section.reverse > *{direction:ltr;}
+    .service-visual{background:var(--navy);border-radius:12px;padding:3rem;display:flex;flex-direction:column;align-items:center;gap:1.5rem;text-align:center;}
+    .service-big-icon{font-size:5rem;line-height:1;}
+    .service-visual-title{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);letter-spacing:2px;}
+    .service-visual-sub{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);}
+    .service-list{display:flex;flex-direction:column;gap:.7rem;margin:1.5rem 0;}
+    .service-list-item{display:flex;align-items:flex-start;gap:.8rem;font-size:.95rem;color:#5a6878;font-weight:300;line-height:1.5;}
+    .check{width:22px;height:22px;background:var(--orange);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.7rem;color:white;flex-shrink:0;margin-top:2px;}
+    .service-content h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2rem,4vw,3rem);color:var(--navy);line-height:1;margin-bottom:.5rem;}
+    .service-content .cat{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1.2rem;}
+    .service-content p{font-size:1rem;font-weight:300;color:#5a6878;line-height:1.7;margin-bottom:1.5rem;}
+
+    /* CTA BAND */
+    .cta-band{background:var(--orange);padding:60px 5%;text-align:center;}
+    .cta-band h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);color:var(--white);margin-bottom:.5rem;}
+    .cta-band p{font-size:1.1rem;font-weight:300;color:rgba(255,255,255,.85);margin-bottom:2rem;}
+    .btn-white{background:var(--white);color:var(--orange);padding:14px 36px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .25s;display:inline-block;}
+    .btn-white:hover{background:var(--navy);color:var(--white);}
+
+    /* FOOTER */
+    footer{background:#060f1b;padding:3rem 5% 2rem;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+    .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);letter-spacing:2px;margin-bottom:.5rem;}
+    .footer-brand span{color:var(--orange);}
+    .footer-tagline{font-style:italic;font-size:.9rem;color:#4a5a6a;font-weight:300;}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+    .footer-links a{color:#4a5a6a;text-decoration:none;font-size:.88rem;transition:color .2s;}
+    .footer-links a:hover{color:var(--orange);}
+    .footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);}
+    .footer-copy{font-size:.78rem;color:#3a4a5a;}
+
+    @media(max-width:860px){.service-section,.service-section.reverse{grid-template-columns:1fr;direction:ltr;gap:2.5rem;}.footer-top{grid-template-columns:1fr;}.nav-links{display:none;}.hamburger{display:flex;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">NEXO<span>TECH</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html#services" class="active">Services</a></li>
+      <li><a href="realisations.html">Réalisations</a></li>
+      <li><a href="solaire.html">Solaire</a></li>
+      <li><a href="equipe.html">L'Équipe</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="devis.html" class="nav-cta">Devis gratuit</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / Services</div>
+    <h1 class="page-title">NOS <span>SERVICES</span></h1>
+    <p class="page-sub">Six domaines d'expertise pour couvrir l'intégralité de vos besoins en construction et installations techniques.</p>
+  </div>
+
+  <!-- ETUDES -->
+  <div class="service-section" id="etudes">
+    <div class="service-visual">
+      <div class="service-big-icon">📐</div>
+      <div class="service-visual-title">Études & Plans</div>
+      <div class="service-visual-sub">Conception</div>
+    </div>
+    <div class="service-content">
+      <div class="cat">Service 01 — Conception</div>
+      <h2>ÉTUDES &<br>PLANS</h2>
+      <div class="divider"></div>
+      <p>Avant tout chantier, une conception rigoureuse est la clé du succès. Nos ingénieurs élaborent des plans précis et conformes aux normes en vigueur, adaptés aux contraintes de votre terrain et à vos objectifs.</p>
+      <div class="service-list">
+        <div class="service-list-item"><div class="check">✓</div>Plans architecturaux 2D et 3D</div>
+        <div class="service-list-item"><div class="check">✓</div>Études de sol et de faisabilité</div>
+        <div class="service-list-item"><div class="check">✓</div>Calculs de structure béton armé</div>
+        <div class="service-list-item"><div class="check">✓</div>Dossiers de permis de construire</div>
+        <div class="service-list-item"><div class="check">✓</div>Plans d'exécution et CCTP</div>
+      </div>
+      <a href="devis.html" class="btn-primary">Demander une étude</a>
+    </div>
+  </div>
+
+  <!-- DEVIS -->
+  <div class="service-section reverse" id="devis">
+    <div class="service-visual">
+      <div class="service-big-icon">📊</div>
+      <div class="service-visual-title">Devis & Conseil</div>
+      <div class="service-visual-sub">Estimation</div>
+    </div>
+    <div class="service-content">
+      <div class="cat">Service 02 — Estimation</div>
+      <h2>DEVIS &<br>CONSEIL</h2>
+      <div class="divider"></div>
+      <p>Un chiffrage précis et transparent est indispensable pour maîtriser votre budget. Nous établissons des devis détaillés et fournissons un accompagnement technique tout au long de votre projet.</p>
+      <div class="service-list">
+        <div class="service-list-item"><div class="check">✓</div>Métrés et quantitatifs complets</div>
+        <div class="service-list-item"><div class="check">✓</div>Comparatifs de solutions techniques</div>
+        <div class="service-list-item"><div class="check">✓</div>Optimisation budgétaire</div>
+        <div class="service-list-item"><div class="check">✓</div>Suivi des coûts en cours de chantier</div>
+        <div class="service-list-item"><div class="check">✓</div>Conseil en choix de matériaux</div>
+      </div>
+      <a href="devis.html" class="btn-primary">Obtenir un devis</a>
+    </div>
+  </div>
+
+  <!-- CONSTRUCTION -->
+  <div class="service-section" id="construction">
+    <div class="service-visual">
+      <div class="service-big-icon">🏗️</div>
+      <div class="service-visual-title">Construction</div>
+      <div class="service-visual-sub">Gros Œuvre</div>
+    </div>
+    <div class="service-content">
+      <div class="cat">Service 03 — Gros Œuvre</div>
+      <h2>CONSTRUCTION<br>& GROS ŒUVRE</h2>
+      <div class="divider"></div>
+      <p>De la fondation à la toiture, nous assurons la réalisation de tous types de structures avec des matériaux de qualité et une équipe encadrée par des chefs de chantier expérimentés.</p>
+      <div class="service-list">
+        <div class="service-list-item"><div class="check">✓</div>Fondations et terrassement</div>
+        <div class="service-list-item"><div class="check">✓</div>Structure béton armé (R+1, R+2…)</div>
+        <div class="service-list-item"><div class="check">✓</div>Maçonnerie et enduits</div>
+        <div class="service-list-item"><div class="check">✓</div>Charpente et toiture</div>
+        <div class="service-list-item"><div class="check">✓</div>Villas, immeubles, bâtiments commerciaux</div>
+      </div>
+      <a href="devis.html" class="btn-primary">Lancer un projet</a>
+    </div>
+  </div>
+
+  <!-- ELECTRICITE -->
+  <div class="service-section reverse" id="electricite">
+    <div class="service-visual">
+      <div class="service-big-icon">⚡</div>
+      <div class="service-visual-title">Électricité</div>
+      <div class="service-visual-sub">Courant Fort / Faible</div>
+    </div>
+    <div class="service-content">
+      <div class="cat">Service 04 — Électricité</div>
+      <h2>INSTALLATIONS<br>ÉLECTRIQUES</h2>
+      <div class="divider"></div>
+      <p>Nos électriciens certifiés interviennent sur tous types d'installations, des maisons individuelles aux bâtiments industriels, en courant fort et courant faible.</p>
+      <div class="service-list">
+        <div class="service-list-item"><div class="check">✓</div>Tableaux électriques HTA/BT</div>
+        <div class="service-list-item"><div class="check">✓</div>Câblage résidentiel et industriel</div>
+        <div class="service-list-item"><div class="check">✓</div>Courant faible (réseau, domotique)</div>
+        <div class="service-list-item"><div class="check">✓</div>Éclairage intérieur et extérieur</div>
+        <div class="service-list-item"><div class="check">✓</div>Mise aux normes et diagnostic</div>
+      </div>
+      <a href="devis.html" class="btn-primary">Devis électricité</a>
+    </div>
+  </div>
+
+  <!-- SOLAIRE -->
+  <div class="service-section" id="solaire">
+    <div class="service-visual">
+      <div class="service-big-icon">☀️</div>
+      <div class="service-visual-title">Panneaux Solaires</div>
+      <div class="service-visual-sub">Énergie Renouvelable</div>
+    </div>
+    <div class="service-content">
+      <div class="cat">Service 05 — Énergie Renouvelable</div>
+      <h2>ÉNERGIE<br>SOLAIRE</h2>
+      <div class="divider"></div>
+      <p>Madagascar bénéficie d'un ensoleillement exceptionnel. Nos systèmes solaires permettent une autonomie énergétique durable, avec retour sur investissement calculé et garanti.</p>
+      <div class="service-list">
+        <div class="service-list-item"><div class="check">✓</div>Dimensionnement et simulation</div>
+        <div class="service-list-item"><div class="check">✓</div>Installation panneaux monocristallins</div>
+        <div class="service-list-item"><div class="check">✓</div>Systèmes hybrides et batteries</div>
+        <div class="service-list-item"><div class="check">✓</div>Raccordement réseau (on-grid)</div>
+        <div class="service-list-item"><div class="check">✓</div>Maintenance et monitoring</div>
+      </div>
+      <a href="solaire.html" class="btn-primary">Page dédiée solaire →</a>
+    </div>
+  </div>
+
+  <!-- PLOMBERIE -->
+  <div class="service-section reverse" id="plomberie">
+    <div class="service-visual">
+      <div class="service-big-icon">🔧</div>
+      <div class="service-visual-title">Plomberie</div>
+      <div class="service-visual-sub">Sanitaire</div>
+    </div>
+    <div class="service-content">
+      <div class="cat">Service 06 — Sanitaire</div>
+      <h2>PLOMBERIE<br>& SANITAIRE</h2>
+      <div class="divider"></div>
+      <p>De la pose des réseaux en construction neuve à la rénovation complète de salles de bain, notre équipe plomberie assure des installations propres, durables et conformes.</p>
+      <div class="service-list">
+        <div class="service-list-item"><div class="check">✓</div>Réseaux d'eau froide et chaude</div>
+        <div class="service-list-item"><div class="check">✓</div>Évacuations et assainissement</div>
+        <div class="service-list-item"><div class="check">✓</div>Pose d'équipements sanitaires</div>
+        <div class="service-list-item"><div class="check">✓</div>Chauffe-eau et ballons solaires</div>
+        <div class="service-list-item"><div class="check">✓</div>Détection et réparation de fuites</div>
+      </div>
+      <a href="devis.html" class="btn-primary">Devis plomberie</a>
+    </div>
+  </div>
+
+  <div class="cta-band">
+    <h2>PRÊT À DÉMARRER VOTRE PROJET ?</h2>
+    <p>Contactez-nous pour un devis gratuit et sans engagement. Réponse sous 24h.</p>
+    <a href="devis.html" class="btn-white">Demander un devis gratuit</a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand">NEXO<span>TECH</span></div><div class="footer-tagline">De la conception à la réalisation,<br>une expertise sans compromis.</div></div>
+      <div><div class="footer-col-title">Navigation</div><ul class="footer-links"><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="solaire.html">Solaire</a></li></ul></div>
+      <div><div class="footer-col-title">L'Entreprise</div><ul class="footer-links"><li><a href="equipe.html">Notre Équipe</a></li><li><a href="faq.html">FAQ</a></li><li><a href="devis.html">Devis gratuit</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="tel:+261349356567">+261 34 93 565 67</a></li><li><a href="mailto:triadecoop257@gmail.com">triadecoop257@gmail.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2024 NexoTech Engineering.</div><div class="footer-copy">Antananarivo, Madagascar</div></div>
+  </footer>
+</body>
+</html>

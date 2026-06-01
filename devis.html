@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Devis Gratuit — NexoTech Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0d1b2e;--navy-mid:#162338;--orange:#f47c20;--orange-light:#ffaa4d;--white:#ffffff;--gray-light:#f4f6f9;--gray-mid:#c8d0db;--text-body:#2e3a4a;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Barlow',sans-serif;color:var(--text-body);background:var(--white);overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;background:rgba(13,27,46,.97);backdrop-filter:blur(8px);border-bottom:2px solid var(--orange);}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;color:var(--white);text-decoration:none;}
+    .nav-logo span{color:var(--orange);}
+    .nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center;}
+    .nav-links a{color:var(--gray-mid);text-decoration:none;font-weight:600;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .25s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--orange);}
+    .nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:8px 18px;border-radius:3px;font-weight:700!important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;}
+
+    .page-hero{padding:140px 5% 80px;background:var(--navy);position:relative;overflow:hidden;}
+    .page-hero-bg{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(244,124,32,.04) 0,rgba(244,124,32,.04) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(-45deg,rgba(58,143,199,.04) 0,rgba(58,143,199,.04) 1px,transparent 1px,transparent 60px);}
+    .breadcrumb{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;position:relative;z-index:2;}
+    .breadcrumb a{color:rgba(244,124,32,.6);text-decoration:none;}
+    .page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);color:var(--white);line-height:.95;position:relative;z-index:2;}
+    .page-title span{color:var(--orange);}
+    .page-sub{font-style:italic;font-weight:300;font-size:1.15rem;color:var(--gray-mid);margin-top:1rem;position:relative;z-index:2;max-width:580px;}
+
+    /* PROCESS MINI */
+    .process-band{background:var(--orange);padding:40px 5%;display:flex;justify-content:center;gap:4rem;flex-wrap:wrap;}
+    .proc-step{display:flex;align-items:center;gap:.8rem;color:var(--white);}
+    .proc-num{font-family:'Bebas Neue',sans-serif;font-size:2.2rem;line-height:1;opacity:.6;}
+    .proc-txt{font-family:'Barlow Condensed',sans-serif;font-size:.85rem;letter-spacing:2px;text-transform:uppercase;font-weight:700;}
+    .proc-arrow{font-size:1.2rem;opacity:.4;}
+
+    /* FORM LAYOUT */
+    .devis-section{padding:80px 5%;display:grid;grid-template-columns:1fr 2fr;gap:5rem;align-items:start;}
+    .devis-sidebar{}
+    .sidebar-title{font-family:'Bebas Neue',sans-serif;font-size:2.4rem;color:var(--navy);line-height:1;margin-bottom:.5rem;}
+    .sidebar-title span{color:var(--orange);}
+    .divider{width:50px;height:3px;background:var(--orange);margin:1rem 0 1.5rem;}
+    .sidebar-desc{font-size:1rem;font-weight:300;color:#5a6878;line-height:1.7;margin-bottom:2rem;}
+    .sidebar-contact{display:flex;flex-direction:column;gap:1.2rem;}
+    .sc-item{display:flex;gap:.8rem;align-items:center;}
+    .sc-icon{width:38px;height:38px;background:var(--navy);border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+    .sc-label{font-size:.72rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange);font-family:'Barlow Condensed',sans-serif;}
+    .sc-val{font-weight:600;color:var(--navy);font-size:.9rem;}
+    .sc-val a{color:var(--navy);text-decoration:none;}
+    .sc-val a:hover{color:var(--orange);}
+    .guarantee-box{background:var(--gray-light);border-radius:8px;padding:1.5rem;margin-top:2rem;border-left:4px solid var(--orange);}
+    .guarantee-box p{font-size:.88rem;font-weight:300;color:#5a6878;line-height:1.6;}
+    .guarantee-box strong{color:var(--navy);display:block;margin-bottom:.4rem;font-family:'Barlow Condensed',sans-serif;letter-spacing:1px;text-transform:uppercase;}
+
+    /* FORM */
+    .devis-form-wrap{}
+    .form-section-title{font-family:'Barlow Condensed',sans-serif;font-size:.8rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1.2rem;padding-bottom:.6rem;border-bottom:1px solid var(--gray-mid);}
+    .form-block{margin-bottom:2.5rem;}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+    .form-group{display:flex;flex-direction:column;gap:.4rem;}
+    .form-group.full{grid-column:span 2;}
+    .form-group label{font-size:.75rem;letter-spacing:2px;text-transform:uppercase;font-weight:600;color:var(--navy);}
+    .form-group input,.form-group textarea,.form-group select{border:2px solid var(--gray-mid);border-radius:4px;padding:11px 14px;font-family:'Barlow',sans-serif;font-size:.95rem;color:var(--text-body);outline:none;transition:border-color .25s;background:var(--white);}
+    .form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--orange);}
+    .form-group textarea{resize:vertical;min-height:120px;}
+
+    /* SERVICE CHECKBOXES */
+    .service-checks{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;}
+    .service-check{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;border:2px solid var(--gray-mid);border-radius:6px;cursor:pointer;transition:all .2s;user-select:none;}
+    .service-check:hover{border-color:var(--orange);}
+    .service-check.selected{border-color:var(--orange);background:rgba(244,124,32,.05);}
+    .service-check input[type=checkbox]{display:none;}
+    .check-box{width:20px;height:20px;border:2px solid var(--gray-mid);border-radius:3px;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:all .2s;font-size:.7rem;color:transparent;}
+    .service-check.selected .check-box{background:var(--orange);border-color:var(--orange);color:var(--white);}
+    .check-label{font-family:'Barlow Condensed',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-body);}
+    .check-icon{font-size:1.2rem;margin-left:auto;}
+
+    /* BUDGET SLIDER */
+    .budget-options{display:flex;gap:.8rem;flex-wrap:wrap;}
+    .budget-opt{padding:.7rem 1.4rem;border:2px solid var(--gray-mid);border-radius:20px;font-family:'Barlow Condensed',sans-serif;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:all .2s;color:#5a6878;}
+    .budget-opt:hover,.budget-opt.selected{border-color:var(--orange);color:var(--orange);}
+
+    .form-submit{background:var(--orange);color:var(--white);border:none;padding:16px 40px;font-family:'Barlow Condensed',sans-serif;font-size:1.1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;border-radius:4px;cursor:pointer;transition:background .25s,transform .2s;width:100%;margin-top:1rem;}
+    .form-submit:hover{background:var(--orange-light);transform:translateY(-2px);}
+    .form-note{font-size:.78rem;color:#7a8a9a;margin-top:.8rem;text-align:center;font-style:italic;}
+
+    /* SUCCESS */
+    .success-screen{display:none;text-align:center;padding:4rem 2rem;}
+    .success-screen.show{display:block;}
+    .success-icon{font-size:5rem;margin-bottom:1.5rem;}
+    .success-title{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--navy);margin-bottom:.8rem;}
+    .success-msg{font-size:1.1rem;font-weight:300;color:#5a6878;line-height:1.7;}
+    .btn-primary{background:var(--orange);color:var(--white);padding:14px 32px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:background .25s;display:inline-block;margin-top:2rem;}
+    .btn-primary:hover{background:var(--orange-light);}
+
+    footer{background:#060f1b;padding:3rem 5% 2rem;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+    .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);letter-spacing:2px;margin-bottom:.5rem;}
+    .footer-brand span{color:var(--orange);}
+    .footer-tagline{font-style:italic;font-size:.9rem;color:#4a5a6a;font-weight:300;}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+    .footer-links a{color:#4a5a6a;text-decoration:none;font-size:.88rem;transition:color .2s;}
+    .footer-links a:hover{color:var(--orange);}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);}
+    .footer-copy{font-size:.78rem;color:#3a4a5a;}
+
+    @media(max-width:900px){.devis-section{grid-template-columns:1fr;gap:3rem;}.process-band{gap:1.5rem;}.proc-arrow{display:none;}}
+    @media(max-width:600px){.form-grid{grid-template-columns:1fr;}.form-group.full{grid-column:span 1;}.service-checks{grid-template-columns:1fr;}.footer-top{grid-template-columns:1fr;}}
+    @media(max-width:860px){.nav-links{display:none;}.hamburger{display:flex;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">NEXO<span>TECH</span></a>
+    <ul class="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="realisations.html">Réalisations</a></li>
+      <li><a href="solaire.html">Solaire</a></li>
+      <li><a href="equipe.html">L'Équipe</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="devis.html" class="nav-cta active">Devis gratuit</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / Devis Gratuit</div>
+    <h1 class="page-title">DEVIS <span>GRATUIT</span></h1>
+    <p class="page-sub">Décrivez-nous votre projet. Nous vous répondons avec une estimation complète sous 24 heures.</p>
+  </div>
+
+  <div class="process-band">
+    <div class="proc-step"><div class="proc-num">01</div><div class="proc-txt">Remplissez le formulaire</div></div>
+    <div class="proc-arrow">→</div>
+    <div class="proc-step"><div class="proc-num">02</div><div class="proc-txt">Réponse sous 24h</div></div>
+    <div class="proc-arrow">→</div>
+    <div class="proc-step"><div class="proc-num">03</div><div class="proc-txt">Visite de terrain</div></div>
+    <div class="proc-arrow">→</div>
+    <div class="proc-step"><div class="proc-num">04</div><div class="proc-txt">Devis définitif</div></div>
+  </div>
+
+  <div class="devis-section">
+    <!-- SIDEBAR -->
+    <div class="devis-sidebar">
+      <div class="sidebar-title">PARLONS DE VOTRE <span>PROJET</span></div>
+      <div class="divider"></div>
+      <p class="sidebar-desc">Remplissez ce formulaire avec un maximum de détails. Plus votre description est précise, plus notre estimation sera juste.</p>
+      <div class="sidebar-contact">
+        <div class="sc-item"><div class="sc-icon">📞</div><div><div class="sc-label">Téléphone</div><div class="sc-val"><a href="tel:+261349356567">+261 34 93 565 67</a></div></div></div>
+        <div class="sc-item"><div class="sc-icon">✉️</div><div><div class="sc-label">Email direct</div><div class="sc-val"><a href="mailto:triadecoop257@gmail.com">triadecoop257@gmail.com</a></div></div></div>
+        <div class="sc-item"><div class="sc-icon">📍</div><div><div class="sc-label">Localisation</div><div class="sc-val">Antananarivo, Madagascar</div></div></div>
+      </div>
+      <div class="guarantee-box">
+        <strong>✓ Nos garanties</strong>
+        <p>Devis 100% gratuit · Sans engagement · Réponse sous 24h · Confidentialité assurée</p>
+      </div>
+    </div>
+
+    <!-- FORM -->
+    <div class="devis-form-wrap">
+      <form id="devisForm" action="https://formspree.io/f/meeddloa">
+
+        <div class="form-block">
+          <div class="form-section-title">01 — Vos coordonnées</div>
+          <div class="form-grid">
+            <div class="form-group"><label>Nom complet *</label><input type="text" name="nom" placeholder="Votre nom et prénom" required/></div>
+            <div class="form-group"><label>Téléphone *</label><input type="tel" name="tel" placeholder="+261 XX XX XXX XX" required/></div>
+            <div class="form-group"><label>Email *</label><input type="email" name="email" placeholder="votre@email.com" required/></div>
+            <div class="form-group"><label>Ville / Quartier</label><input type="text" name="ville" placeholder="ex: Antananarivo — Ivato"/></div>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <div class="form-section-title">02 — Type de service souhaité</div>
+          <div class="service-checks" id="serviceChecks">
+            <div class="service-check" onclick="toggleCheck(this)"><input type="checkbox" name="service" value="Études & Plans"/><div class="check-box">✓</div><span class="check-label">Études & Plans</span><span class="check-icon">📐</span></div>
+            <div class="service-check" onclick="toggleCheck(this)"><input type="checkbox" name="service" value="Construction"/><div class="check-box">✓</div><span class="check-label">Construction</span><span class="check-icon">🏗️</span></div>
+            <div class="service-check" onclick="toggleCheck(this)"><input type="checkbox" name="service" value="Électricité"/><div class="check-box">✓</div><span class="check-label">Électricité</span><span class="check-icon">⚡</span></div>
+            <div class="service-check" onclick="toggleCheck(this)"><input type="checkbox" name="service" value="Panneaux Solaires"/><div class="check-box">✓</div><span class="check-label">Panneaux Solaires</span><span class="check-icon">☀️</span></div>
+            <div class="service-check" onclick="toggleCheck(this)"><input type="checkbox" name="service" value="Plomberie"/><div class="check-box">✓</div><span class="check-label">Plomberie</span><span class="check-icon">🔧</span></div>
+            <div class="service-check" onclick="toggleCheck(this)"><input type="checkbox" name="service" value="Devis & Conseil"/><div class="check-box">✓</div><span class="check-label">Devis & Conseil</span><span class="check-icon">📊</span></div>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <div class="form-section-title">03 — Votre projet en détail</div>
+          <div class="form-grid">
+            <div class="form-group"><label>Type de bien</label>
+              <select name="typeBien">
+                <option value="">Sélectionnez…</option>
+                <option>Maison individuelle</option>
+                <option>Villa avec étage(s)</option>
+                <option>Immeuble résidentiel</option>
+                <option>Bâtiment commercial</option>
+                <option>Entrepôt / Industriel</option>
+                <option>Autre</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Superficie estimée (m²)</label><input type="text" name="superficie" placeholder="ex: 150 m²"/></div>
+            <div class="form-group"><label>Délai souhaité</label>
+              <select name="delai">
+                <option value="">Sélectionnez…</option>
+                <option>Dès que possible</option>
+                <option>Dans 1 à 3 mois</option>
+                <option>Dans 3 à 6 mois</option>
+                <option>Dans 6 mois à 1 an</option>
+                <option>En phase de planification</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Adresse du projet</label><input type="text" name="adresse" placeholder="Quartier, commune…"/></div>
+            <div class="form-group full"><label>Description détaillée du projet *</label><textarea name="description" placeholder="Décrivez votre projet en détail : nature des travaux, contraintes particulières, matériaux souhaités, niveau de finition attendu…" required></textarea></div>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <div class="form-section-title">04 — Budget envisagé</div>
+          <div class="budget-options" id="budgetOptions">
+            <div class="budget-opt" onclick="selectBudget(this)">Moins de 5M Ar</div>
+            <div class="budget-opt" onclick="selectBudget(this)">5M – 20M Ar</div>
+            <div class="budget-opt" onclick="selectBudget(this)">20M – 50M Ar</div>
+            <div class="budget-opt" onclick="selectBudget(this)">50M – 100M Ar</div>
+            <div class="budget-opt" onclick="selectBudget(this)">+ de 100M Ar</div>
+            <div class="budget-opt" onclick="selectBudget(this)">Non défini</div>
+          </div>
+          <input type="hidden" name="budget" id="budgetHidden"/>
+        </div>
+
+        <button type="submit" class="form-submit">Envoyer ma demande de devis →</button>
+        <p class="form-note">En soumettant ce formulaire, vous acceptez d'être contacté par NexoTech Engineering dans le cadre de votre demande de devis.</p>
+      </form>
+
+      <div class="success-screen" id="successScreen">
+        <div class="success-icon">✅</div>
+        <div class="success-title">Demande envoyée !</div>
+        <p class="success-msg">Merci pour votre demande.<br>Notre équipe va l'étudier et vous recontactera <strong>sous 24 heures</strong>.<br>En attendant, n'hésitez pas à nous appeler directement.</p>
+        <a href="index.html" class="btn-primary">Retour à l'accueil</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand">NEXO<span>TECH</span></div><div class="footer-tagline">De la conception à la réalisation,<br>une expertise sans compromis.</div></div>
+      <div><div class="footer-col-title">Navigation</div><ul class="footer-links"><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="solaire.html">Solaire</a></li></ul></div>
+      <div><div class="footer-col-title">L'Entreprise</div><ul class="footer-links"><li><a href="equipe.html">Notre Équipe</a></li><li><a href="faq.html">FAQ</a></li><li><a href="devis.html">Devis gratuit</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="tel:+261349356567">+261 34 93 565 67</a></li><li><a href="mailto:triadecoop257@gmail.com">triadecoop257@gmail.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2024 NexoTech Engineering.</div><div class="footer-copy">Antananarivo, Madagascar</div></div>
+  </footer>
+
+  <script>
+    function toggleCheck(el) {
+      el.classList.toggle('selected');
+      el.querySelector('input').checked = el.classList.contains('selected');
+    }
+    function selectBudget(el) {
+      document.querySelectorAll('.budget-opt').forEach(b => b.classList.remove('selected'));
+      el.classList.add('selected');
+      document.getElementById('budgetHidden').value = el.textContent;
+    }
+    
+    function toggleMenu() {
+      document.getElementById('navLinks')?.classList.toggle('open');
+      document.querySelector('.hamburger')?.classList.toggle('open');
+    }
+    document.querySelector('.hamburger')?.addEventListener('click', toggleMenu);
+  </script>
+</body>
+</html>

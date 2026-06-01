@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/><meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Notre Équipe — NexoTech Engineering</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root{--navy:#0d1b2e;--navy-mid:#162338;--orange:#f47c20;--orange-light:#ffaa4d;--white:#ffffff;--gray-light:#f4f6f9;--gray-mid:#c8d0db;--text-body:#2e3a4a;}
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Barlow',sans-serif;color:var(--text-body);background:var(--white);overflow-x:hidden;}
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:70px;background:rgba(13,27,46,.97);backdrop-filter:blur(8px);border-bottom:2px solid var(--orange);}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:1.9rem;letter-spacing:2px;color:var(--white);text-decoration:none;}
+    .nav-logo span{color:var(--orange);}
+    .nav-links{display:flex;gap:1.6rem;list-style:none;align-items:center;}
+    .nav-links a{color:var(--gray-mid);text-decoration:none;font-weight:600;font-size:.82rem;letter-spacing:1.5px;text-transform:uppercase;transition:color .25s;}
+    .nav-links a:hover,.nav-links a.active{color:var(--orange);}
+    .nav-cta{background:var(--orange)!important;color:var(--white)!important;padding:8px 18px;border-radius:3px;font-weight:700!important;}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:5px;}
+    .hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;}
+
+    .page-hero{padding:140px 5% 80px;background:var(--navy);position:relative;overflow:hidden;}
+    .page-hero-bg{position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(244,124,32,.04) 0,rgba(244,124,32,.04) 1px,transparent 1px,transparent 60px);}
+    .breadcrumb{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;position:relative;z-index:2;}
+    .breadcrumb a{color:rgba(244,124,32,.6);text-decoration:none;}
+    .page-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(3rem,8vw,6rem);color:var(--white);line-height:.95;position:relative;z-index:2;}
+    .page-title span{color:var(--orange);}
+    .page-sub{font-style:italic;font-weight:300;font-size:1.15rem;color:var(--gray-mid);margin-top:1rem;position:relative;z-index:2;max-width:580px;}
+
+    section{padding:80px 5%;}
+    .section-label{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:4px;text-transform:uppercase;color:var(--orange);margin-bottom:.6rem;}
+    .section-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.4rem,5vw,4rem);color:var(--navy);line-height:1;margin-bottom:1.2rem;}
+    .divider{width:60px;height:3px;background:var(--orange);margin:1.2rem 0 2.5rem;}
+    .section-sub{font-size:1.05rem;font-weight:300;color:#5a6878;max-width:560px;line-height:1.7;}
+    .btn-primary{background:var(--orange);color:var(--white);padding:14px 36px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:background .25s;display:inline-block;}
+    .btn-primary:hover{background:var(--orange-light);}
+
+    /* TEAM */
+    #equipe{background:var(--gray-light);}
+    .team-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2rem;margin-top:3rem;}
+    .team-card{background:var(--white);border-radius:10px;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+    .team-card:hover{transform:translateY(-6px);box-shadow:0 16px 50px rgba(13,27,46,.12);}
+    .team-avatar{height:200px;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:6rem;position:relative;}
+    .team-avatar::after{content:'';position:absolute;bottom:0;left:0;right:0;height:4px;background:var(--orange);}
+    .team-info{padding:1.8rem;}
+    .team-name{font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--navy);letter-spacing:1px;margin-bottom:.2rem;}
+    .team-role{font-family:'Barlow Condensed',sans-serif;font-size:.78rem;letter-spacing:2px;text-transform:uppercase;color:var(--orange);margin-bottom:.8rem;}
+    .team-bio{font-size:.9rem;font-weight:300;color:#5a6878;line-height:1.6;}
+    .team-skills{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:1rem;}
+    .skill-tag{font-family:'Barlow Condensed',sans-serif;font-size:.68rem;letter-spacing:1.5px;text-transform:uppercase;padding:4px 10px;background:var(--gray-light);color:var(--navy);border-radius:3px;}
+
+    /* VALEURS */
+    #valeurs{background:var(--navy);}
+    #valeurs .section-title{color:var(--white);}
+    #valeurs .section-sub{color:var(--gray-mid);}
+    .valeurs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem;}
+    .valeur-card{padding:2rem;border:1px solid rgba(255,255,255,.08);border-radius:8px;transition:border-color .3s;}
+    .valeur-card:hover{border-color:var(--orange);}
+    .valeur-num{font-family:'Bebas Neue',sans-serif;font-size:3rem;color:var(--orange);line-height:1;margin-bottom:.5rem;}
+    .valeur-title{font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--white);margin-bottom:.6rem;}
+    .valeur-desc{font-size:.9rem;font-weight:300;color:var(--gray-mid);line-height:1.6;}
+
+    /* CTA */
+    .cta-band{background:var(--orange);padding:60px 5%;text-align:center;}
+    .cta-band h2{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.5rem,5vw,4rem);color:var(--white);margin-bottom:.5rem;}
+    .cta-band p{font-size:1.1rem;font-weight:300;color:rgba(255,255,255,.85);margin-bottom:2rem;}
+    .btn-white{background:var(--white);color:var(--orange);padding:14px 36px;font-family:'Barlow Condensed',sans-serif;font-size:1rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;text-decoration:none;border-radius:3px;transition:all .25s;display:inline-block;}
+    .btn-white:hover{background:var(--navy);color:var(--white);}
+
+    footer{background:#060f1b;padding:3rem 5% 2rem;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;margin-bottom:2.5rem;}
+    .footer-brand{font-family:'Bebas Neue',sans-serif;font-size:2rem;color:var(--white);letter-spacing:2px;margin-bottom:.5rem;}
+    .footer-brand span{color:var(--orange);}
+    .footer-tagline{font-style:italic;font-size:.9rem;color:#4a5a6a;font-weight:300;}
+    .footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:.75rem;letter-spacing:3px;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:.5rem;}
+    .footer-links a{color:#4a5a6a;text-decoration:none;font-size:.88rem;transition:color .2s;}
+    .footer-links a:hover{color:var(--orange);}
+    .footer-bottom{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.06);}
+    .footer-copy{font-size:.78rem;color:#3a4a5a;}
+
+    @media(max-width:860px){.valeurs-grid{grid-template-columns:1fr;}.footer-top{grid-template-columns:1fr;}.nav-links{display:none;}.hamburger{display:flex;}}
+  </style>
+</head>
+<body>
+  <nav>
+    <a href="index.html" class="nav-logo">NEXO<span>TECH</span></a>
+    <ul class="nav-links">
+      <li><a href="services.html">Services</a></li>
+      <li><a href="realisations.html">Réalisations</a></li>
+      <li><a href="solaire.html">Solaire</a></li>
+      <li><a href="equipe.html" class="active">L'Équipe</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="devis.html" class="nav-cta">Devis gratuit</a></li>
+    </ul>
+    <div class="hamburger"><span></span><span></span><span></span></div>
+  </nav>
+
+  <div class="page-hero">
+    <div class="page-hero-bg"></div>
+    <div class="breadcrumb"><a href="index.html">Accueil</a> / Notre Équipe</div>
+    <h1 class="page-title">NOTRE <span>ÉQUIPE</span></h1>
+    <p class="page-sub">Des professionnels passionnés, unis par la même vision : bâtir Madagascar avec excellence.</p>
+  </div>
+
+  <section id="equipe">
+    <div class="section-label">Les visages de NexoTech</div>
+    <h2 class="section-title">UNE ÉQUIPE<br>PLURIDISCIPLINAIRE</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Ingénieurs, techniciens et spécialistes — chacun apporte une expertise complémentaire pour couvrir tous vos besoins.</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👨‍💼</div>
+        <div class="team-info">
+          <div class="team-name">Directeur Général</div>
+          <div class="team-role">Fondateur — Direction</div>
+          <p class="team-bio">Vision stratégique et pilotage de l'entreprise. Garant de la qualité et de la satisfaction client sur chaque projet.</p>
+          <div class="team-skills"><span class="skill-tag">Management</span><span class="skill-tag">Stratégie</span><span class="skill-tag">Gestion de projet</span></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👷</div>
+        <div class="team-info">
+          <div class="team-name">Ingénieur Structure</div>
+          <div class="team-role">Génie Civil</div>
+          <p class="team-bio">Études et calculs de structures béton armé, supervision des travaux de gros œuvre et contrôle qualité sur chantier.</p>
+          <div class="team-skills"><span class="skill-tag">Béton armé</span><span class="skill-tag">AutoCAD</span><span class="skill-tag">Chantier</span></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">⚡</div>
+        <div class="team-info">
+          <div class="team-name">Ingénieur Électrique</div>
+          <div class="team-role">Électricité & Solaire</div>
+          <p class="team-bio">Conception et réalisation d'installations électriques et de systèmes photovoltaïques, de la résidence à l'industrie.</p>
+          <div class="team-skills"><span class="skill-tag">Électricité BT</span><span class="skill-tag">Photovoltaïque</span><span class="skill-tag">Domotique</span></div>
+        </div>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">🔧</div>
+        <div class="team-info">
+          <div class="team-name">Chef Plombier</div>
+          <div class="team-role">Plomberie & Sanitaire</div>
+          <p class="team-bio">Expert en réseaux hydrauliques, assainissement et équipements sanitaires. Intervient sur des projets de toute envergure.</p>
+          <div class="team-skills"><span class="skill-tag">Hydraulique</span><span class="skill-tag">Assainissement</span><span class="skill-tag">Sanitaire</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="valeurs">
+    <div class="section-label">Ce qui nous anime</div>
+    <h2 class="section-title">NOS VALEURS</h2>
+    <div class="divider" style="margin:1.2rem auto 2.5rem;"></div>
+    <div class="valeurs-grid">
+      <div class="valeur-card"><div class="valeur-num">01</div><div class="valeur-title">Excellence technique</div><p class="valeur-desc">Nous investissons continuellement dans la formation et les outils pour maintenir un niveau d'expertise au sommet.</p></div>
+      <div class="valeur-card"><div class="valeur-num">02</div><div class="valeur-title">Transparence totale</div><p class="valeur-desc">Devis clairs, suivi régulier, zéro surprise. Vous savez toujours où en est votre projet et ce qu'il vous coûte.</p></div>
+      <div class="valeur-card"><div class="valeur-num">03</div><div class="valeur-title">Engagement humain</div><p class="valeur-desc">Chaque client est un partenaire. Nous bâtissons des relations durables basées sur la confiance et le respect.</p></div>
+      <div class="valeur-card"><div class="valeur-num">04</div><div class="valeur-title">Innovation locale</div><p class="valeur-desc">Nous adaptons les meilleures pratiques mondiales au contexte malgache, pour des solutions réalistes et efficaces.</p></div>
+      <div class="valeur-card"><div class="valeur-num">05</div><div class="valeur-title">Durabilité</div><p class="valeur-desc">Construire pour durer. Nos réalisations sont conçues pour traverser les décennies avec un entretien minimal.</p></div>
+      <div class="valeur-card"><div class="valeur-num">06</div><div class="valeur-title">Ponctualité</div><p class="valeur-desc">Le respect des délais est non-négociable. Un planning est un engagement que nous honorons systématiquement.</p></div>
+    </div>
+  </section>
+
+  <div class="cta-band">
+    <h2>REJOIGNEZ L'AVENTURE NEXOTECH</h2>
+    <p>Confiez-nous votre projet. Notre équipe est prête à vous accompagner.</p>
+    <a href="devis.html" class="btn-white">Demander un devis gratuit</a>
+  </div>
+
+  <footer>
+    <div class="footer-top">
+      <div><div class="footer-brand">NEXO<span>TECH</span></div><div class="footer-tagline">De la conception à la réalisation,<br>une expertise sans compromis.</div></div>
+      <div><div class="footer-col-title">Navigation</div><ul class="footer-links"><li><a href="index.html">Accueil</a></li><li><a href="services.html">Services</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="solaire.html">Solaire</a></li></ul></div>
+      <div><div class="footer-col-title">L'Entreprise</div><ul class="footer-links"><li><a href="equipe.html">Notre Équipe</a></li><li><a href="faq.html">FAQ</a></li><li><a href="devis.html">Devis gratuit</a></li><li><a href="index.html#contact">Contact</a></li></ul></div>
+      <div><div class="footer-col-title">Contact</div><ul class="footer-links"><li><a href="tel:+261349356567">+261 34 93 565 67</a></li><li><a href="mailto:triadecoop257@gmail.com">triadecoop257@gmail.com</a></li></ul></div>
+    </div>
+    <div class="footer-bottom"><div class="footer-copy">© 2024 NexoTech Engineering.</div><div class="footer-copy">Antananarivo, Madagascar</div></div>
+  </footer>
+</body>
+</html>

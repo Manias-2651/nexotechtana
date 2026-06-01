@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexoTech Engineering — De la conception à la réalisation</title>
+  <meta name="description" content="NexoTech Engineering — Bureau d'études et travaux à Antananarivo, Madagascar. Construction, électricité, panneaux solaires, plomberie." />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:ital,wght@0,300;0,400;0,600;0,700;1,300&family=Barlow+Condensed:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0d1b2e; --navy-mid: #162338; --orange: #f47c20;
+      --orange-light: #ffaa4d; --blue-accent: #3a8fc7; --white: #ffffff;
+      --gray-light: #f4f6f9; --gray-mid: #c8d0db; --text-body: #2e3a4a;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Barlow', sans-serif; color: var(--text-body); background: var(--white); overflow-x: hidden; }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 5%; height: 70px;
+      background: rgba(13,27,46,0.97); backdrop-filter: blur(8px);
+      border-bottom: 2px solid var(--orange);
+    }
+    .nav-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.9rem; letter-spacing: 2px; color: var(--white); text-decoration: none; }
+    .nav-logo span { color: var(--orange); }
+    .nav-links { display: flex; gap: 1.6rem; list-style: none; align-items: center; }
+    .nav-links a { color: var(--gray-mid); text-decoration: none; font-weight: 600; font-size: .82rem; letter-spacing: 1.5px; text-transform: uppercase; transition: color .25s; white-space: nowrap; }
+    .nav-links a:hover { color: var(--orange); }
+    .nav-cta { background: var(--orange) !important; color: var(--white) !important; padding: 8px 18px; border-radius: 3px; font-weight: 700 !important; }
+    .nav-cta:hover { background: var(--orange-light) !important; color: var(--navy) !important; }
+
+    /* Mobile menu */
+    .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 5px; }
+    .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); border-radius: 2px; transition: all .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    /* ── HERO ── */
+    #hero { min-height: 100vh; background: var(--navy); display: flex; align-items: center; position: relative; overflow: hidden; padding: 100px 5% 60px; }
+    .hero-bg-pattern { position: absolute; inset: 0; background-image: repeating-linear-gradient(45deg,rgba(244,124,32,.04) 0,rgba(244,124,32,.04) 1px,transparent 1px,transparent 60px),repeating-linear-gradient(-45deg,rgba(58,143,199,.04) 0,rgba(58,143,199,.04) 1px,transparent 1px,transparent 60px); }
+    .hero-arc { position: absolute; right: -200px; top: -200px; width: 700px; height: 700px; border: 140px solid rgba(244,124,32,.07); border-radius: 50%; }
+    .hero-content { position: relative; z-index: 2; max-width: 680px; }
+    .hero-eyebrow { font-family: 'Barlow Condensed', sans-serif; font-size: .85rem; letter-spacing: 4px; text-transform: uppercase; color: var(--orange); margin-bottom: 1rem; animation: fadeUp .6s ease both; }
+    .hero-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(4rem,9vw,8rem); line-height: .95; color: var(--white); margin-bottom: 1.2rem; animation: fadeUp .6s .15s ease both; }
+    .hero-title span { color: var(--orange); }
+    .hero-tagline { font-style: italic; font-weight: 300; font-size: 1.25rem; color: var(--gray-mid); border-left: 3px solid var(--orange); padding-left: 1rem; margin-bottom: 2.5rem; line-height: 1.5; animation: fadeUp .6s .3s ease both; }
+    .hero-actions { display: flex; gap: 1rem; flex-wrap: wrap; animation: fadeUp .6s .45s ease both; }
+    .btn-primary { background: var(--orange); color: var(--white); padding: 14px 32px; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 3px; transition: background .25s, transform .2s; display: inline-block; }
+    .btn-primary:hover { background: var(--orange-light); transform: translateY(-2px); }
+    .btn-outline { border: 2px solid rgba(255,255,255,.3); color: var(--white); padding: 12px 30px; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; text-decoration: none; border-radius: 3px; transition: border-color .25s, color .25s; display: inline-block; }
+    .btn-outline:hover { border-color: var(--orange); color: var(--orange); }
+    .hero-stats { display: flex; gap: 3rem; margin-top: 3.5rem; border-top: 1px solid rgba(255,255,255,.1); padding-top: 2.5rem; animation: fadeUp .6s .6s ease both; }
+    .stat-num { font-family: 'Bebas Neue', sans-serif; font-size: 2.8rem; color: var(--orange); line-height: 1; }
+    .stat-label { font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--gray-mid); margin-top: 4px; }
+
+    /* ── SECTIONS ── */
+    section { padding: 90px 5%; }
+    .section-label { font-family: 'Barlow Condensed', sans-serif; font-size: .78rem; letter-spacing: 4px; text-transform: uppercase; color: var(--orange); margin-bottom: .6rem; }
+    .section-title { font-family: 'Bebas Neue', sans-serif; font-size: clamp(2.4rem,5vw,4rem); color: var(--navy); line-height: 1; margin-bottom: 1.2rem; }
+    .section-sub { font-size: 1.05rem; font-weight: 300; color: #5a6878; max-width: 560px; line-height: 1.7; }
+    .divider { width: 60px; height: 3px; background: var(--orange); margin: 1.2rem 0 2.5rem; }
+
+    /* ── SERVICES ── */
+    #services { background: var(--gray-light); }
+    .services-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(280px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .service-card { background: var(--white); border-radius: 6px; padding: 2rem 1.8rem; border-top: 4px solid transparent; transition: border-color .3s, transform .3s, box-shadow .3s; position: relative; overflow: hidden; text-decoration: none; color: inherit; display: block; }
+    .service-card::before { content: ''; position: absolute; bottom: 0; right: 0; width: 80px; height: 80px; background: var(--gray-light); border-radius: 50%; transform: translate(30px,30px); transition: transform .3s; }
+    .service-card:hover { border-color: var(--orange); transform: translateY(-5px); box-shadow: 0 12px 40px rgba(13,27,46,.1); }
+    .service-card:hover::before { transform: translate(20px,20px); }
+    .service-icon { width: 52px; height: 52px; background: var(--navy); border-radius: 6px; display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem; font-size: 1.6rem; }
+    .service-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.2rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--navy); margin-bottom: .4rem; }
+    .service-sub { font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: .8rem; }
+    .service-desc { font-size: .92rem; font-weight: 300; color: #5a6878; line-height: 1.65; }
+    .service-link { font-family: 'Barlow Condensed', sans-serif; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-top: 1rem; display: inline-block; }
+
+    /* ── ABOUT ── */
+    #about { display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center; }
+    .about-visual { position: relative; }
+    .about-box-main { background: var(--navy); border-radius: 8px; padding: 3rem; color: var(--white); }
+    .about-box-accent { position: absolute; bottom: -24px; right: -24px; background: var(--orange); border-radius: 8px; padding: 1.5rem 2rem; color: var(--white); }
+    .about-box-accent p { font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; opacity: .85; }
+    .about-box-accent strong { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; display: block; line-height: 1; }
+    .about-quote { font-style: italic; font-size: 1.4rem; font-weight: 300; line-height: 1.6; color: var(--gray-mid); border-left: 3px solid var(--orange); padding-left: 1.5rem; margin-bottom: 2rem; }
+    .values-list { display: flex; flex-direction: column; gap: .85rem; }
+    .value-item { display: flex; align-items: center; gap: .85rem; font-weight: 600; color: var(--gray-mid); }
+    .value-item span { width: 30px; height: 30px; background: var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: .9rem; flex-shrink: 0; }
+
+    /* ── ENGAGEMENTS ── */
+    #engagements { background: var(--navy); text-align: center; }
+    #engagements .section-title { color: var(--white); }
+    #engagements .section-sub { color: var(--gray-mid); margin: 0 auto; }
+    #engagements .divider { margin: 1.2rem auto 2.5rem; }
+    .engage-grid { display: flex; justify-content: center; flex-wrap: wrap; gap: 2rem; margin-top: 3.5rem; }
+    .engage-item { width: 170px; display: flex; flex-direction: column; align-items: center; gap: .8rem; }
+    .engage-icon { width: 66px; height: 66px; border: 2px solid var(--orange); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.8rem; color: var(--orange); transition: background .3s, color .3s; }
+    .engage-item:hover .engage-icon { background: var(--orange); color: var(--white); }
+    .engage-label { font-family: 'Barlow Condensed', sans-serif; font-size: .9rem; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase; color: var(--white); text-align: center; }
+
+    /* ── PROJETS RÉCENTS (mini-section) ── */
+    #projets-home { background: var(--white); }
+    .projets-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 1.5rem; margin-top: 3rem; }
+    .projet-card { border-radius: 8px; overflow: hidden; position: relative; aspect-ratio: 4/3; background: var(--navy-mid); display: flex; align-items: flex-end; cursor: pointer; text-decoration: none; }
+    .projet-card-bg { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 5rem; opacity: .18; }
+    .projet-card-info { position: relative; z-index: 2; padding: 1.5rem; background: linear-gradient(transparent, rgba(6,15,27,.9)); width: 100%; }
+    .projet-card-cat { font-family: 'Barlow Condensed', sans-serif; font-size: .72rem; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); }
+    .projet-card-title { font-family: 'Barlow Condensed', sans-serif; font-size: 1.1rem; font-weight: 700; color: var(--white); margin-top: 2px; }
+    .projet-card:hover .projet-card-bg { opacity: .28; }
+
+    /* ── BOTTOM STRIP ── */
+    .bottom-strip { background: var(--navy-mid); display: flex; justify-content: center; gap: 3rem; flex-wrap: wrap; padding: 18px 5%; border-top: 2px solid var(--orange); }
+    .strip-word { font-family: 'Barlow Condensed', sans-serif; font-size: .85rem; font-weight: 700; letter-spacing: 4px; text-transform: uppercase; color: var(--gray-mid); }
+    .strip-dot { color: var(--orange); font-size: 1.2rem; align-self: center; }
+
+    /* ── CONTACT ── */
+    #contact { background: var(--gray-light); }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; margin-top: 3rem; align-items: start; }
+    .contact-info { display: flex; flex-direction: column; gap: 2rem; }
+    .contact-block { display: flex; gap: 1.2rem; align-items: flex-start; }
+    .contact-icon { width: 46px; height: 46px; flex-shrink: 0; background: var(--navy); border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; }
+    .contact-block-title { font-family: 'Barlow Condensed', sans-serif; font-size: .8rem; letter-spacing: 2px; text-transform: uppercase; color: var(--orange); margin-bottom: 4px; }
+    .contact-block-val { font-weight: 600; color: var(--navy); font-size: .98rem; }
+    .contact-block-val a { color: var(--navy); text-decoration: none; }
+    .contact-block-val a:hover { color: var(--orange); }
+    .contact-form { display: flex; flex-direction: column; gap: 1rem; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: .4rem; }
+    .form-group label { font-size: .78rem; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--navy); }
+    .form-group input, .form-group textarea, .form-group select { border: 2px solid var(--gray-mid); border-radius: 4px; padding: 10px 14px; font-family: 'Barlow', sans-serif; font-size: .95rem; color: var(--text-body); outline: none; transition: border-color .25s; background: var(--white); }
+    .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--orange); }
+    .form-group textarea { resize: vertical; min-height: 110px; }
+    .form-submit { background: var(--navy); color: var(--white); border: none; padding: 14px 36px; font-family: 'Barlow Condensed', sans-serif; font-size: 1rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; border-radius: 4px; cursor: pointer; transition: background .25s; align-self: flex-start; }
+    .form-submit:hover { background: var(--orange); }
+    .formspree-note { font-size: .78rem; color: #7a8a9a; margin-top: .5rem; font-style: italic; }
+
+    /* ── FOOTER ── */
+    footer { background: #060f1b; padding: 3rem 5% 2rem; }
+    .footer-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 3rem; margin-bottom: 2.5rem; }
+    .footer-brand { font-family: 'Bebas Neue', sans-serif; font-size: 2rem; color: var(--white); letter-spacing: 2px; margin-bottom: .5rem; }
+    .footer-brand span { color: var(--orange); }
+    .footer-tagline { font-style: italic; font-size: .9rem; color: #4a5a6a; font-weight: 300; }
+    .footer-col-title { font-family: 'Barlow Condensed', sans-serif; font-size: .75rem; letter-spacing: 3px; text-transform: uppercase; color: var(--orange); margin-bottom: 1rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: .5rem; }
+    .footer-links a { color: #4a5a6a; text-decoration: none; font-size: .88rem; transition: color .2s; }
+    .footer-links a:hover { color: var(--orange); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; padding-top: 1.5rem; border-top: 1px solid rgba(255,255,255,.06); }
+    .footer-copy { font-size: .78rem; color: #3a4a5a; }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 960px) {
+      .footer-top { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 860px) {
+      #about { grid-template-columns: 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .hero-stats { gap: 2rem; }
+      .about-box-accent { position: static; margin-top: 1.5rem; display: inline-block; }
+      .nav-links { display: none; position: absolute; top: 70px; left: 0; right: 0; background: #060f1b; flex-direction: column; gap: 0; padding: 1rem 0; border-bottom: 2px solid var(--orange); }
+      .nav-links.open { display: flex; }
+      .nav-links li { padding: .8rem 5%; border-bottom: 1px solid rgba(255,255,255,.05); }
+      .hamburger { display: flex; }
+      .footer-top { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 480px) { .form-row { grid-template-columns: 1fr; } .hero-title { font-size: 3.6rem; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="index.html" class="nav-logo">NEXO<span>TECH</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Services</a></li>
+      <li><a href="realisations.html">Réalisations</a></li>
+      <li><a href="solaire.html">Solaire</a></li>
+      <li><a href="equipe.html">L'Équipe</a></li>
+      <li><a href="faq.html">FAQ</a></li>
+      <li><a href="devis.html">Devis</a></li>
+      <li><a href="#contact" class="nav-cta">Contact</a></li>
+    </ul>
+    <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section id="hero">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-arc"></div>
+    <div class="hero-content">
+      <p class="hero-eyebrow">Bureau d'études & travaux — Madagascar</p>
+      <h1 class="hero-title">NEXO<span>TECH</span><br>ENGINEERING</h1>
+      <p class="hero-tagline">De la conception à la réalisation,<br>une expertise sans compromis.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-primary">Nos Services</a>
+        <a href="devis.html" class="btn-outline">Demander un Devis</a>
+      </div>
+      <div class="hero-stats">
+        <div><div class="stat-num">6</div><div class="stat-label">Domaines d'expertise</div></div>
+        <div><div class="stat-num">100%</div><div class="stat-label">Qualité garantie</div></div>
+        <div><div class="stat-num">1</div><div class="stat-label">Interlocuteur dédié</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section id="services">
+    <div class="section-label">Ce que nous faisons</div>
+    <h2 class="section-title">NOS SERVICES</h2>
+    <div class="divider"></div>
+    <p class="section-sub">De l'étude initiale jusqu'à la livraison finale, NexoTech Engineering vous accompagne sur chaque phase.</p>
+    <div class="services-grid">
+      <a href="services.html#etudes" class="service-card">
+        <div class="service-icon">📐</div>
+        <div class="service-title">Études & Plans</div>
+        <div class="service-sub">Conception</div>
+        <p class="service-desc">Élaboration de plans architecturaux et techniques, études de faisabilité, dossiers d'exécution adaptés à chaque projet.</p>
+        <span class="service-link">En savoir plus →</span>
+      </a>
+      <a href="services.html#devis" class="service-card">
+        <div class="service-icon">📊</div>
+        <div class="service-title">Devis & Conseil</div>
+        <div class="service-sub">Estimation</div>
+        <p class="service-desc">Chiffrage précis, analyse budgétaire et conseils techniques pour optimiser vos investissements.</p>
+        <span class="service-link">En savoir plus →</span>
+      </a>
+      <a href="services.html#construction" class="service-card">
+        <div class="service-icon">🏗️</div>
+        <div class="service-title">Construction</div>
+        <div class="service-sub">Gros Œuvre</div>
+        <p class="service-desc">Réalisation de structures en béton armé, maçonnerie, fondations et travaux de gros œuvre toutes catégories.</p>
+        <span class="service-link">En savoir plus →</span>
+      </a>
+      <a href="services.html#electricite" class="service-card">
+        <div class="service-icon">⚡</div>
+        <div class="service-title">Électricité</div>
+        <div class="service-sub">Courant Fort / Faible</div>
+        <p class="service-desc">Installation électrique résidentielle et industrielle, câblage courant fort et courant faible.</p>
+        <span class="service-link">En savoir plus →</span>
+      </a>
+      <a href="solaire.html" class="service-card">
+        <div class="service-icon">☀️</div>
+        <div class="service-title">Panneaux Solaires</div>
+        <div class="service-sub">Énergie Renouvelable</div>
+        <p class="service-desc">Conception et installation de systèmes photovoltaïques on-grid et off-grid pour l'autonomie énergétique.</p>
+        <span class="service-link">En savoir plus →</span>
+      </a>
+      <a href="services.html#plomberie" class="service-card">
+        <div class="service-icon">🔧</div>
+        <div class="service-title">Plomberie</div>
+        <div class="service-sub">Sanitaire</div>
+        <p class="service-desc">Installation et maintenance des réseaux d'eau potable, d'assainissement et des équipements sanitaires.</p>
+        <span class="service-link">En savoir plus →</span>
+      </a>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about">
+    <div class="about-visual">
+      <div class="about-box-main">
+        <div class="about-quote">"Chaque projet est une opportunité de bâtir mieux, plus durablement, et avec précision."</div>
+        <div class="values-list">
+          <div class="value-item"><span>✓</span> Équipe de techniciens qualifiés</div>
+          <div class="value-item"><span>✓</span> Matériaux sélectionnés avec rigueur</div>
+          <div class="value-item"><span>✓</span> Suivi de chantier en temps réel</div>
+          <div class="value-item"><span>✓</span> Solutions sur mesure et durables</div>
+        </div>
+      </div>
+      <div class="about-box-accent">
+        <p>Basé à</p><strong>Antananarivo</strong><p>Madagascar</p>
+      </div>
+    </div>
+    <div class="about-text">
+      <div class="section-label">Qui sommes-nous</div>
+      <h2 class="section-title">UNE EXPERTISE<br>À VOTRE SERVICE</h2>
+      <div class="divider"></div>
+      <p class="section-sub" style="margin-bottom:1.5rem;">NexoTech Engineering est un bureau d'études et d'exécution spécialisé dans la construction, les installations techniques et les énergies renouvelables.</p>
+      <p class="section-sub">Notre approche intégrée garantit une cohérence technique et une maîtrise totale des délais et des coûts. Nous intervenons pour les particuliers, les promoteurs et les entreprises.</p>
+      <br/><a href="equipe.html" class="btn-primary" style="margin-top:.5rem;">Découvrir l'équipe</a>
+    </div>
+  </section>
+
+  <!-- PROJETS -->
+  <section id="projets-home">
+    <div class="section-label">Notre portfolio</div>
+    <h2 class="section-title">RÉALISATIONS RÉCENTES</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Quelques projets représentatifs de notre savoir-faire à Antananarivo et ses environs.</p>
+    <div class="projets-grid">
+      <a href="realisations.html" class="projet-card" style="background:#0d1b2e;">
+        <div class="projet-card-bg">🏗️</div>
+        <div class="projet-card-info"><div class="projet-card-cat">Construction</div><div class="projet-card-title">Villa R+2 — Ambohijanaka</div></div>
+      </a>
+      <a href="realisations.html" class="projet-card" style="background:#0f2040;">
+        <div class="projet-card-bg">☀️</div>
+        <div class="projet-card-info"><div class="projet-card-cat">Énergie Solaire</div><div class="projet-card-title">Installation 5 kWc — Ivato</div></div>
+      </a>
+      <a href="realisations.html" class="projet-card" style="background:#142030;">
+        <div class="projet-card-bg">⚡</div>
+        <div class="projet-card-info"><div class="projet-card-cat">Électricité</div><div class="projet-card-title">Câblage immeuble — Analakely</div></div>
+      </a>
+    </div>
+    <div style="text-align:center; margin-top:2.5rem;">
+      <a href="realisations.html" class="btn-primary">Voir toutes les réalisations</a>
+    </div>
+  </section>
+
+  <!-- ENGAGEMENTS -->
+  <section id="engagements">
+    <div class="section-label">Notre promesse</div>
+    <h2 class="section-title">NOS ENGAGEMENTS</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Cinq piliers fondamentaux guident chaque décision que nous prenons et chaque projet que nous réalisons.</p>
+    <div class="engage-grid">
+      <div class="engage-item"><div class="engage-icon">🛡️</div><div class="engage-label">Qualité<br>Assurée</div></div>
+      <div class="engage-item"><div class="engage-icon">👔</div><div class="engage-label">Professionnalisme<br>& Rigueur</div></div>
+      <div class="engage-item"><div class="engage-icon">⏱️</div><div class="engage-label">Respect<br>des Délais</div></div>
+      <div class="engage-item"><div class="engage-icon">🌿</div><div class="engage-label">Solutions<br>Durables</div></div>
+      <div class="engage-item"><div class="engage-icon">🤝</div><div class="engage-label">Partenariat<br>de Confiance</div></div>
+    </div>
+  </section>
+
+  <div class="bottom-strip">
+    <span class="strip-word">Concevoir</span><span class="strip-dot">◆</span>
+    <span class="strip-word">Coordonner</span><span class="strip-dot">◆</span>
+    <span class="strip-word">Construire</span><span class="strip-dot">◆</span>
+    <span class="strip-word">Équiper</span><span class="strip-dot">◆</span>
+    <span class="strip-word">Entretenir</span>
+  </div>
+
+  <!-- CONTACT — Formspree -->
+  <section id="contact">
+    <div class="section-label">Travaillons ensemble</div>
+    <h2 class="section-title">CONTACTEZ-NOUS</h2>
+    <div class="divider"></div>
+    <p class="section-sub">Vous avez un projet ? Demandez un devis gratuit ou prenez simplement contact avec notre équipe.</p>
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-block"><div class="contact-icon">📍</div><div><div class="contact-block-title">Adresse</div><div class="contact-block-val">Antananarivo, Madagascar</div></div></div>
+        <div class="contact-block"><div class="contact-icon">📞</div><div><div class="contact-block-title">Téléphone</div><div class="contact-block-val"><a href="tel:+261349356567">+261 34 93 565 67</a></div></div></div>
+        <div class="contact-block"><div class="contact-icon">✉️</div><div><div class="contact-block-title">Email</div><div class="contact-block-val"><a href="mailto:triadecoop257@gmail.com">triadecoop257@gmail.com</a></div></div></div>
+        <div class="contact-block"><div class="contact-icon">🗂️</div><div><div class="contact-block-title">Devis détaillé</div><div class="contact-block-val"><a href="devis.html">Remplir le formulaire de devis →</a></div></div></div>
+      </div>
+
+      <!-- 
+        FORMSPREE : Pour activer l'envoi d'email :
+        1. Allez sur https://formspree.io et créez un compte gratuit
+        2. Créez un nouveau formulaire → copiez votre ID (ex: xpwzabcd)
+        3. Remplacez "VOTRE_ID_FORMSPREE" dans l'action ci-dessous
+        4. Ajoutez vos deux emails dans les paramètres du formulaire sur Formspree
+      -->
+      <form class="contact-form" action="https://formspree.io/f/meeddloa" method="POST">
+        <input type="hidden" name="_subject" value="Nouveau message — NexoTech Engineering" />
+
+        <input type="hidden" name="_next" value="merci.html" />
+        <div class="form-row">
+          <div class="form-group"><label>Nom *</label><input type="text" name="nom" placeholder="Votre nom" required /></div>
+          <div class="form-group"><label>Téléphone</label><input type="tel" name="telephone" placeholder="+261 XX XX XXX XX" /></div>
+        </div>
+        <div class="form-group"><label>Email *</label><input type="email" name="email" placeholder="votre@email.com" required /></div>
+        <div class="form-group"><label>Service concerné</label>
+          <select name="service">
+            <option value="">Sélectionnez un service…</option>
+            <option>Études & Plans</option><option>Devis & Conseil</option>
+            <option>Construction — Gros Œuvre</option><option>Électricité</option>
+            <option>Panneaux Solaires</option><option>Plomberie</option>
+            <option>Autre / Plusieurs services</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Votre message *</label><textarea name="message" placeholder="Décrivez brièvement votre projet…" required></textarea></div>
+        <button type="submit" class="form-submit">Envoyer la demande →</button>
+        <p class="formspree-note">* Champs obligatoires. Votre message sera transmis à notre équipe sous 24h.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-top">
+      <div>
+        <div class="footer-brand">NEXO<span>TECH</span></div>
+        <div class="footer-tagline">De la conception à la réalisation,<br>une expertise sans compromis.</div>
+      </div>
+      <div>
+        <div class="footer-col-title">Navigation</div>
+        <ul class="footer-links">
+          <li><a href="index.html">Accueil</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="realisations.html">Réalisations</a></li>
+          <li><a href="solaire.html">Solaire</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">L'Entreprise</div>
+        <ul class="footer-links">
+          <li><a href="equipe.html">Notre Équipe</a></li>
+          <li><a href="faq.html">FAQ</a></li>
+          <li><a href="devis.html">Devis gratuit</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-col-title">Contact</div>
+        <ul class="footer-links">
+          <li><a href="tel:+261349356567">+261 34 93 565 67</a></li>
+          <li><a href="mailto:triadecoop257@gmail.com">triadecoop257@gmail.com</a></li>
+          <li style="color:#3a4a5a; font-size:.85rem; margin-top:.3rem;">Antananarivo, Madagascar</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="footer-copy">© 2024 NexoTech Engineering. Tous droits réservés.</div>
+      <div class="footer-copy">Antananarivo, Madagascar</div>
+    </div>
+  </footer>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('navLinks').classList.toggle('open');
+      document.getElementById('hamburger').classList.toggle('open');
+    }
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.style.opacity='1'; entry.target.style.transform='translateY(0)'; } });
+    }, { threshold: .12 });
+    document.querySelectorAll('.service-card, .engage-item, .contact-block, .projet-card').forEach((el,i) => {
+      el.style.opacity='0'; el.style.transform='translateY(28px)';
+      el.style.transition=`opacity .5s ${i*.07}s ease, transform .5s ${i*.07}s ease, border-color .3s, box-shadow .3s`;
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
